@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Surprise</title>
+  <style>
+    body {
+      background-color: #FFC0CB; 
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    .polaroid img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 4px;
+            object-fit: cover;
+    }
+
+
+    .center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    button {
+      background-color: white;
+      border: 2px solid #ff69b4;
+      padding: 15px 25px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #ff69b4;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #ff69b4;
+      color: white;
+    }
+
+    .polaroid-wall {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .polaroid {
+      position: absolute;
+      background: white;
+      padding: 8px;
+      width: 80px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transform: rotate(var(--tilt)) translate(var(--move-x), var(--move-y));
+      animation: drift var(--speed) infinite ease-in-out;
+      animation-delay: var(--delay);
+      left: var(--x);
+      top: var(--y);
+    }
+
+    @keyframes drift {
+      0%, 100% {
+        transform: rotate(var(--tilt)) translate(0, 0);
+      }
+      50% {
+        transform: rotate(var(--tilt)) translate(var(--move-x), var(--move-y));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="polaroid-wall" aria-hidden="true">
+        <div class="polaroid" style="--x: 6%; --y: 12%; --tilt: -9deg; --speed: 34s; --delay: 0s; --move-x: 38px; --move-y: 32px;"><img src="photo_6127380458682126126_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 24%; --y: 72%; --tilt: 7deg; --speed: 36s; --delay: -8s; --move-x: -30px; --move-y: 26px;"><img src="photo_6127380458682126127_y.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 48%; --y: 6%; --tilt: 10deg; --speed: 38s; --delay: -16s; --move-x: 28px; --move-y: 44px;"><img src="photo_6127380458682126128_y.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 70%; --y: 68%; --tilt: -8deg; --speed: 35s; --delay: -22s; --move-x: -44px; --move-y: -28px;"><img src="photo_6127380458682126129_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 84%; --y: 18%; --tilt: 6deg; --speed: 37s; --delay: -12s; --move-x: -28px; --move-y: 38px;"><img src="photo_6127380458682126130_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 4%; --y: 62%; --tilt: 8deg; --speed: 39s; --delay: -19s; --move-x: 40px; --move-y: -26px;"><img src="photo_6127380458682126131_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 38%; --y: 84%; --tilt: -6deg; --speed: 41s; --delay: -25s; --move-x: -30px; --move-y: -32px;"><img src="photo_6127380458682126132_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 78%; --y: 42%; --tilt: 9deg; --speed: 33s; --delay: -4s; --move-x: 32px; --move-y: -40px;"><img src="photo_6127380458682126133_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 16%; --y: 34%; --tilt: -5deg; --speed: 40s; --delay: -17s; --move-x: 28px; --move-y: -34px;"><img src="photo_6127380458682126134_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 58%; --y: 52%; --tilt: 5deg; --speed: 36s; --delay: -10s; --move-x: -36px; --move-y: 32px;"><img src="photo_6127380458682126135_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 92%; --y: 76%; --tilt: -10deg; --speed: 42s; --delay: -23s; --move-x: -42px; --move-y: -36px;"><img src="photo_6127380458682126136_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 34%; --y: 22%; --tilt: 8deg; --speed: 35s; --delay: -14s; --move-x: 34px; --move-y: 36px;"><img src="photo_6127380458682126137_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 12%; --y: 88%; --tilt: -7deg; --speed: 43s; --delay: -29s; --move-x: 40px; --move-y: -30px;"><img src="photo_6127380458682126138_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 44%; --y: 36%; --tilt: 6deg; --speed: 38s; --delay: -20s; --move-x: -30px; --move-y: 36px;"><img src="photo_6127380458682126139_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 66%; --y: 4%; --tilt: -8deg; --speed: 44s; --delay: -31s; --move-x: 38px; --move-y: 32px;"><img src="photo_6127380458682126140_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 88%; --y: 54%; --tilt: 7deg; --speed: 37s; --delay: -26s; --move-x: -36px; --move-y: 28px;"><img src="photo_6127380458682126141_w.jpg" alt=""></div>
+    </div>
+
+
+  <div class="center">
+    <button onclick="openBirthdayPage()">Click this babii 💖</button>
+  </div>
+
+  <script>
+    function openBirthdayPage() {
+      window.open("ggs.html", "_blank");
+    }
+  </script>
+
+</body>
+</html> 

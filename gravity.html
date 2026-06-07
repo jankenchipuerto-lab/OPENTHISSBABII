@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gravity Video</title>
+  <style>
+    body {
+      background-color: #FFC0CB;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      color: #222;
+    }
+
+    .polaroid img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    .polaroid-wall {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .polaroid {
+      position: absolute;
+      background: white;
+      padding: 8px;
+      width: 80px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transform: rotate(var(--tilt)) translate(var(--move-x), var(--move-y));
+      animation: drift var(--speed) infinite ease-in-out;
+      animation-delay: var(--delay);
+      left: var(--x);
+      top: var(--y);
+    }
+
+    @keyframes drift {
+      0%, 100% {
+        transform: rotate(var(--tilt)) translate(0, 0);
+      }
+      50% {
+        transform: rotate(var(--tilt)) translate(var(--move-x), var(--move-y));
+      }
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+.ca {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+}
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .video-wrap {
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.16);
+      background: #000;
+    }
+
+    .video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .note {
+      margin-top: 18px;
+      max-width: 760px;
+      color: #4c4c4c;
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="polaroid-wall" aria-hidden="true">
+        <div class="polaroid" style="--x: 6%; --y: 12%; --tilt: -9deg; --speed: 34s; --delay: 0s; --move-x: 38px; --move-y: 32px;"><img src="photo_6127380458682126126_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 24%; --y: 72%; --tilt: 7deg; --speed: 36s; --delay: -8s; --move-x: -30px; --move-y: 26px;"><img src="photo_6127380458682126127_y.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 48%; --y: 6%; --tilt: 10deg; --speed: 38s; --delay: -16s; --move-x: 28px; --move-y: 44px;"><img src="photo_6127380458682126128_y.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 70%; --y: 68%; --tilt: -8deg; --speed: 35s; --delay: -22s; --move-x: -44px; --move-y: -28px;"><img src="photo_6127380458682126129_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 84%; --y: 18%; --tilt: 6deg; --speed: 37s; --delay: -12s; --move-x: -28px; --move-y: 38px;"><img src="photo_6127380458682126130_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 4%; --y: 62%; --tilt: 8deg; --speed: 39s; --delay: -19s; --move-x: 40px; --move-y: -26px;"><img src="photo_6127380458682126131_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 38%; --y: 84%; --tilt: -6deg; --speed: 41s; --delay: -25s; --move-x: -30px; --move-y: -32px;"><img src="photo_6127380458682126132_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 78%; --y: 42%; --tilt: 9deg; --speed: 33s; --delay: -4s; --move-x: 32px; --move-y: -40px;"><img src="photo_6127380458682126133_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 16%; --y: 34%; --tilt: -5deg; --speed: 40s; --delay: -17s; --move-x: 28px; --move-y: -34px;"><img src="photo_6127380458682126134_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 58%; --y: 52%; --tilt: 5deg; --speed: 36s; --delay: -10s; --move-x: -36px; --move-y: 32px;"><img src="photo_6127380458682126135_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 92%; --y: 76%; --tilt: -10deg; --speed: 42s; --delay: -23s; --move-x: -42px; --move-y: -36px;"><img src="photo_6127380458682126136_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 34%; --y: 22%; --tilt: 8deg; --speed: 35s; --delay: -14s; --move-x: 34px; --move-y: 36px;"><img src="photo_6127380458682126137_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 12%; --y: 88%; --tilt: -7deg; --speed: 43s; --delay: -29s; --move-x: 40px; --move-y: -30px;"><img src="photo_6127380458682126138_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 44%; --y: 36%; --tilt: 6deg; --speed: 38s; --delay: -20s; --move-x: -30px; --move-y: 36px;"><img src="photo_6127380458682126139_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 66%; --y: 4%; --tilt: -8deg; --speed: 44s; --delay: -31s; --move-x: 38px; --move-y: 32px;"><img src="photo_6127380458682126140_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 88%; --y: 54%; --tilt: 7deg; --speed: 37s; --delay: -26s; --move-x: -36px; --move-y: 28px;"><img src="photo_6127380458682126141_w.jpg" alt=""></div>
+    </div>
+
+  <div class="page">
+    <h1>This is For You My babii</h1>
+    <div class="video-wrap">
+      <iframe src="https://drive.google.com/file/d/1uRpm81dynFUY6EQMfttJRd9WcGtaRLim/preview" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Gravity Video"></iframe>
+    </div>
+  </div>
+
+<div class="ca">
+    <button onclick="OpenNewPage()">click thiss:p</button>
+    <div>
+<script>
+    function OpenNewPage() {
+      window.open("iloveyouubabyyaleisha.html", "_blank");
+    }
+</script>
+</body>
+</html>

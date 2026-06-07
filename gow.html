@@ -1,0 +1,614 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Birthday Girl</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Arial', sans-serif;
+      background-color: #FFC0CB;
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.95) 0%, transparent 24%),
+        radial-gradient(circle at 82% 12%, rgba(255, 182, 193, 0.36) 0%, transparent 18%),
+        radial-gradient(circle at 50% 92%, rgba(255, 240, 245, 0.92) 0%, transparent 21%),
+        radial-gradient(circle at 14% 80%, rgba(255, 255, 255, 0.55) 0%, transparent 16%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .floating-icon {
+      position: fixed;
+      font-size: 2rem;
+      opacity: 0.95;
+      animation: floaty 10s ease-in-out infinite;
+      pointer-events: none;
+      text-shadow: 0 2px 8px rgba(255,255,255,0.6);
+      z-index: 5;
+      will-change: transform, opacity;
+    }
+
+    .floating-icon:nth-of-type(1) { top: 10%; left: 8%; animation-delay: 0s; animation-duration: 8.4s; }
+    .floating-icon:nth-of-type(2) { top: 13%; right: 14%; animation-delay: 1.2s; animation-duration: 9.6s; }
+    .floating-icon:nth-of-type(3) { top: 48%; left: 4%; animation-delay: 2.2s; animation-duration: 7.8s; }
+    .floating-icon:nth-of-type(4) { top: 38%; right: 10%; animation-delay: 3.1s; animation-duration: 8.8s; }
+    .floating-icon:nth-of-type(5) { bottom: 18%; left: 18%; animation-delay: 1.8s; animation-duration: 9.2s; }
+    .floating-icon:nth-of-type(6) { bottom: 14%; right: 16%; animation-delay: 2.8s; animation-duration: 8.0s; }
+
+    @keyframes floaty {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.92; }
+      20% { transform: translate(10px, -14px) rotate(-6deg); opacity: 1; }
+      40% { transform: translate(-12px, 8px) rotate(4deg); opacity: 0.95; }
+      60% { transform: translate(8px, 12px) rotate(-4deg); opacity: 1; }
+      80% { transform: translate(-6px, -10px) rotate(2deg); opacity: 0.97; }
+    }
+
+    .polaroid-wall {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .polaroid {
+      position: absolute;
+      background: white;
+      padding: 8px;
+      width: 80px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.18);
+      transform: rotate(var(--tilt)) translate(var(--move-x), var(--move-y));
+      animation: drift var(--speed) infinite ease-in-out;
+      animation-delay: var(--delay);
+      left: var(--x);
+      top: var(--y);
+      border-radius: 12px;
+    }
+
+    .polaroid img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: rotate(var(--tilt)) translate(0, 0); }
+      50% { transform: rotate(var(--tilt)) translate(var(--move-x), var(--move-y)); }
+    }
+
+    .envelope-container {
+      position: absolute;
+      top: 62%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      pointer-events: auto;
+      width: min(92%, 420px);
+    }
+
+    .envelope {
+      width: 100%;
+      min-height: 240px;
+      background: linear-gradient(180deg, #fff9ff 0%, #ffe5fb 100%);
+      border-radius: 24px;
+      box-shadow: 0 18px 45px rgba(171, 47, 111, 0.18);
+      position: relative;
+      overflow: visible;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 28px;
+      border: 1px solid rgba(255, 182, 205, 0.8);
+      background-image: radial-gradient(circle at 10% 10%, rgba(255, 182, 193, 0.22), transparent 16%),
+                        radial-gradient(circle at 90% 30%, rgba(255, 227, 249, 0.38), transparent 18%),
+                        repeating-radial-gradient(circle at 50% 60%, rgba(255, 174, 212, 0.12) 0, rgba(255, 174, 212, 0.12) 6px, transparent 8px);
+    }
+
+    .envelope::before {
+      content: '🐾';
+      position: absolute;
+      top: 12px;
+      left: 18px;
+      font-size: 1.8rem;
+    }
+
+    .envelope::after {
+      content: '💖';
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      font-size: 1.9rem;
+    }
+
+    .envelope .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: linear-gradient(180deg, #ffdeef 0%, #f8c5e9 100%);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.7s cubic-bezier(.2,.8,.2,1);
+      backface-visibility: hidden;
+      border-bottom: 1px solid rgba(255, 146, 189, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #b33a75;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-shadow: 0 1px 3px rgba(255,255,255,0.7);
+    }
+
+    .envelope.open .flap { transform: rotateX(-180deg) translateY(-12px); }
+
+    .letter {
+      width: calc(100% - 36px);
+      min-height: 200px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+      transform: translateY(18px);
+      opacity: 0;
+      transition: transform 0.6s ease, opacity 0.45s ease;
+      overflow: hidden;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .envelope.open .letter {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .letter-content {
+      font-size: 20px;
+      line-height: 1.75;
+      color: #4d224a;
+      padding: 10px 12px;
+      overflow: auto;
+      max-height: 178px;
+      text-align: left;
+      letter-spacing: 0.02em;
+      white-space: pre-wrap;
+      font-family: 'Georgia', serif;
+    }
+
+    .envelope-note-hint {
+      position: absolute;
+      bottom: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+      color: #7b577e;
+      font-weight: 700;
+    }
+
+    .center {
+      position: absolute;
+      top: 16%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    .center h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: #7b2c62;
+      text-shadow: 0 2px 12px rgba(255,255,255,0.65);
+    }
+
+    .center p {
+      margin: 14px auto 0;
+      max-width: 520px;
+      color: #7f3e6f;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .birthday-cake {
+      margin: 24px auto 0;
+      width: 140px;
+      height: 140px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      animation: cake-bounce 2.4s ease-in-out infinite;
+    }
+
+    .cake-base {
+      width: 100%;
+      height: 72px;
+      background: linear-gradient(180deg, #ffecf4 0%, #f7b7d7 100%);
+      border-radius: 0 0 22px 22px;
+      box-shadow: inset 0 8px 0 rgba(255,255,255,0.85), 0 10px 20px rgba(0,0,0,0.12);
+      position: absolute;
+      bottom: 0;
+    }
+
+    .cake-frosting {
+      width: 86%;
+      height: 28px;
+      background: radial-gradient(circle at 50% 20%, #fff9ff, #ffe0f2);
+      border-radius: 24px 24px 18px 18px;
+      position: absolute;
+      top: 30px;
+      box-shadow: inset 0 4px 8px rgba(255,255,255,0.8);
+    }
+
+    .cake-sprinkle {
+      position: absolute;
+      width: 10px;
+      height: 4px;
+      border-radius: 999px;
+      background: #ff5f93;
+      opacity: 0.95;
+    }
+
+    .cake-sprinkle:nth-child(1) { top: 38px; left: 22px; transform: rotate(18deg); }
+    .cake-sprinkle:nth-child(2) { top: 44px; left: 52px; background: #ffd500; transform: rotate(-17deg); }
+    .cake-sprinkle:nth-child(3) { top: 36px; left: 82px; background: #8b5cf6; transform: rotate(6deg); }
+    .cake-sprinkle:nth-child(4) { top: 52px; left: 34px; background: #34d399; transform: rotate(-22deg); }
+    .cake-sprinkle:nth-child(5) { top: 48px; left: 68px; background: #fb7185; transform: rotate(14deg); }
+
+    .candles {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      animation: candle-sway 3s ease-in-out infinite;
+    }
+
+    .candle {
+      width: 10px;
+      height: 32px;
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      border-radius: 6px;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+      transform-origin: bottom center;
+      animation: candle-lean 2.8s ease-in-out infinite;
+    }
+
+    .candle:nth-child(2) { animation-delay: 0.14s; }
+    .candle:nth-child(3) { animation-delay: 0.28s; }
+
+    .candle::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 12px;
+      background: radial-gradient(circle at 50% 25%, #ffd966 0%, #ffc325 45%, rgba(255,255,255,0) 92%);
+      border-radius: 50% 50% 40% 40%;
+      filter: drop-shadow(0 0 10px rgba(255,184,59,0.85));
+      animation: flame-flicker 0.18s ease-in-out infinite;
+    }
+
+    .candle::after {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      background: radial-gradient(circle at 50% 25%, rgba(255,183,3,0.75) 0%, rgba(251,143,3,0.3) 48%, transparent 90%);
+      border-radius: 50%;
+      filter: blur(1px);
+      opacity: 0.9;
+      animation: flame-glow 1.4s ease-in-out infinite;
+    }
+
+    @keyframes candle-lean {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    @keyframes candle-sway {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-4px); }
+    }
+
+    @keyframes flame-flicker {
+      0% { transform: translateX(-50%) scale(1); opacity: 1; }
+      50% { transform: translateX(-50%) scale(1.05) translateY(-1px); opacity: 0.9; }
+      100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    }
+
+    @keyframes flame-glow {
+      0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+      50% { transform: translateX(-50%) scale(1.08); opacity: 0.75; }
+    }
+
+    @keyframes cake-bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .top-action {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      text-align: center;
+      width: min(100%, 280px);
+      padding: 0 12px;
+    }
+
+    .next-site-button {
+      display: inline-block;
+      width: 100%;
+      max-width: 260px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 2px solid rgba(123, 44, 98, 0.95);
+      background: #fff7fb;
+      color: #7b2c62;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(171, 47, 111, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .next-site-button:hover {
+      transform: translateY(-2px);
+      background: #ffe5f3;
+      color: #6d1e55;
+    }
+
+    .next-site-button:hover {
+      transform: translateY(-2px);
+      background: #ffebf5;
+      color: #6d1e55;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-action">
+    <a class="next-site-button" href="huhu.html">Next Site</a>
+  </div>
+  <div class="polaroid-wall" aria-hidden="true">
+    <div class="polaroid" style="--x: 6%; --y: 12%; --tilt: -9deg; --speed: 34s; --delay: 0s; --move-x: 38px; --move-y: 32px;"><img src="photo_6127380458682126126_w.jpg" alt=""></div>
+    <div class="polaroid" style="--x: 24%; --y: 72%; --tilt: 7deg; --speed: 36s; --delay: -8s; --move-x: -30px; --move-y: 26px;"><img src="photo_6127380458682126127_y.jpg" alt=""></div>
+    <div class="polaroid" style="--x: 48%; --y: 6%; --tilt: 10deg; --speed: 38s; --delay: -16s; --move-x: 28px; --move-y: 44px;"><img src="photo_6127380458682126128_y.jpg" alt=""></div>
+    <div class="polaroid" style="--x: 70%; --y: 68%; --tilt: -8deg; --speed: 35s; --delay: -22s; --move-x: -44px; --move-y: -28px;"><img src="photo_6127380458682126129_w.jpg" alt=""></div>
+    <div class="polaroid" style="--x: 84%; --y: 18%; --tilt: 6deg; --speed: 37s; --delay: -12s; --move-x: -28px; --move-y: 38px;"><img src="photo_6127380458682126130_w.jpg" alt=""></div>
+    <div class="polaroid" style="--x: 4%; --y: 62%; --tilt: 8deg; --speed: 39s; --delay: -19s; --move-x: 40px; --move-y: -26px;"><img src="photo_6127380458682126131_w.jpg" alt=""></div>
+    <div class="polaroid" style="--x: 38%; --y: 84%; --tilt: -6deg; --speed: 41s; --delay: -25s; --move-x: -30px; --move-y: -32px;"><img src="photo_6127380458682126132_w.jpg" alt=""></div>
+    <div class="polaroid" style="--x: 78%; --y: 42%; --tilt: 9deg; --speed: 33s; --delay: -4s; --move-x: 32px; --move-y: -40px;"><img src="photo_6127380458682126133_w.jpg" alt=""></div>
+    <div class="polaroid" style="--x: 16%; --y: 34%; --tilt: -5deg; --speed: 40s; --delay: -17s; --move-x: 28px; --move-y: -34px;"><img src="photo_6127380458682126134_w.jpg" alt=""></div>
+    <div class="polaroid" style="--x: 58%; --y: 52%; --tilt: 5deg; --speed: 36s; --delay: -10s; --move-x: -36px; --move-y: 32px;"><img src="photo_6127380458682126135_w.jpg" alt=""></div>
+    <div class="polaroid" style="--x: 92%; --y: 76%; --tilt: -10deg; --speed: 42s; --delay: -23s; --move-x: -42px; --move-y: -36px;"><img src="photo_6127380458682126136_w.jpg" alt=""></div>
+    <div class="polaroid" style="--x: 34%; --y: 22%; --tilt: 8deg; --speed: 35s; --delay: -14s; --move-x: 34px; --move-y: 36px;"><img src="photo_6127380458682126137_w.jpg" alt=""></div>
+    <div class="polaroid" style="--x: 12%; --y: 88%; --tilt: -7deg; --speed: 43s; --delay: -29s; --move-x: 40px; --move-y: -30px;"><img src="photo_6127380458682126138_w.jpg" alt=""></div>
+    <div class="polaroid" style="--x: 44%; --y: 36%; --tilt: 6deg; --speed: 38s; --delay: -20s; --move-x: -30px; --move-y: 36px;"><img src="photo_6127380458682126139_w.jpg" alt=""></div>
+    <div class="polaroid" style="--x: 66%; --y: 4%; --tilt: -8deg; --speed: 44s; --delay: -31s; --move-x: 38px; --move-y: 32px;"><img src="photo_6127380458682126140_w.jpg" alt=""></div>
+    <div class="polaroid" style="--x: 88%; --y: 54%; --tilt: 7deg; --speed: 37s; --delay: -26s; --move-x: -36px; --move-y: 28px;"><img src="photo_6127380458682126141_w.jpg" alt=""></div>
+  </div>
+
+  <div class="floating-icon">🐱</div>
+  <div class="floating-icon">🌸</div>
+  <div class="floating-icon">🎀</div>
+  <div class="floating-icon">🧸</div>
+  <div class="floating-icon">💗</div>
+  <div class="floating-icon">✨</div>
+
+  <div class="center">
+    <h1>Happy Birthday, My Baby Girl! 🎀</h1>
+    <p>Tap the envelope to open a sweet little love note made just for you.</p>
+    <div class="birthday-cake" aria-hidden="true">
+      <div class="cake-base"></div>
+      <div class="cake-frosting">
+        <span class="cake-sprinkle"></span>
+        <span class="cake-sprinkle"></span>
+        <span class="cake-sprinkle"></span>
+        <span class="cake-sprinkle"></span>
+        <span class="cake-sprinkle"></span>
+      </div>
+      <div class="candles">
+        <span class="candle"></span>
+        <span class="candle"></span>
+        <span class="candle"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="envelope-container">
+    <div id="envelope" class="envelope" role="button" tabindex="0" aria-expanded="false">
+      <div class="flap">Open me</div>
+      <div class="letter" id="letter">
+        <div class="letter-content" id="letterContent">Tap the envelope to reveal your love note...</div>
+      </div>
+      <div class="envelope-note-hint">Tap envelope to open</div>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <audio id="birthdayVoice" preload="auto" hidden>
+    <source src="birthday_voice.ogg" type="audio/ogg">
+  </audio>
+
+  <script>
+    (function(){
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext && canvas.getContext('2d');
+      let DPR = window.devicePixelRatio || 1;
+      function resizeCanvas(){
+        DPR = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, window.innerWidth * DPR);
+        canvas.height = Math.max(1, window.innerHeight * DPR);
+        canvas.style.width = window.innerWidth + 'px';
+        canvas.style.height = window.innerHeight + 'px';
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const colors = ['#ff3b8f','#ffba08','#ffd2e2','#7b2c62','#fff59d','#ff6b6b','#9b5de5'];
+      let particles = [];
+      let animId = null;
+
+      function rand(min, max){ return Math.random() * (max - min) + min; }
+
+      function createConfetti(x, y, count = 90){
+        for(let i=0;i<count;i++){
+          particles.push({
+            x: x,
+            y: y,
+            vx: rand(-8, 8),
+            vy: rand(-12, -4),
+            size: rand(6, 14),
+            color: colors[(Math.random()*colors.length)|0],
+            rotation: rand(0, 360),
+            rotationSpeed: rand(-8, 8),
+            life: rand(1800, 3600)
+          });
+        }
+        if(!animId){ lastTime = performance.now(); animId = requestAnimationFrame(step); }
+      }
+
+      let lastTime = 0;
+      function step(time){
+        const dt = time - lastTime || 16.67;
+        lastTime = time;
+        ctx.clearRect(0, 0, canvas.width / DPR, canvas.height / DPR);
+        for(let i = particles.length - 1; i >= 0; i--){
+          const p = particles[i];
+          p.vy += 0.25; // gravity
+          p.x += p.vx * (dt / 16.67);
+          p.y += p.vy * (dt / 16.67);
+          p.rotation += p.rotationSpeed * (dt / 16.67);
+          p.life -= dt;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.6);
+          ctx.restore();
+
+          if(p.y > window.innerHeight + 40 || p.life <= 0){
+            particles.splice(i, 1);
+          }
+        }
+        if(particles.length > 0){
+          animId = requestAnimationFrame(step);
+        } else {
+          cancelAnimationFrame(animId);
+          animId = null;
+        }
+      }
+      const env = document.getElementById('envelope');
+      const audio = document.getElementById('birthdayVoice');
+      const content = document.getElementById('letterContent');
+      const fullText = `HAPPIEST BIRTHDAY TO MY BELOVED BABY GIRLL 💕🎉🎂
+I just want to say thank you for being the most amazing person in my life. You are the reason why I smile every day and I am so grateful to have you by my side.
+
+I hope this birthday brings you as much joy and happiness as you have brought into my life. Always remember that you are always enough and you are my everything. Without you my world would be incomplete.
+
+I am so blessed to have you as my girlfriend and I look forward to creating more beautiful memories together. Sometimes I wonder how I got you, but I am so thankful that I did.
+
+Always remember to smile and be happy, because you deserve it. I am so proud of you and I will always support you in everything you do. I love every part of you, from your beautiful smile to your kind heart.
+
+I hope this birthday is just the beginning of a year filled with love, laughter, and all of your heart's desires. Happy birthday again, my babiii! I can't wait to celebrate many more birthdays with you in the future.
+
+My heart is so full of love for you, and I know that this is just the beginning of our beautiful journey together. I am so excited to see what the future holds for us, and I promise to always be there for you through thick and thin.
+
+I love you more than words can express, and I hope this birthday is as special as you are to me.
+
+HAPPY BIRTHDAY, MY BABYYY!! 🎉🎂💕`;
+      let isTyping = false;
+      let typed = false;
+      let charIndex = 0;
+      let typeTimer;
+
+      function typeText() {
+        if (charIndex <= fullText.length) {
+          content.textContent = fullText.slice(0, charIndex);
+          charIndex += 1;
+          typeTimer = setTimeout(typeText, 25);
+        } else {
+          isTyping = false;
+          typed = true;
+        }
+      }
+
+      function showText() {
+        if (!isTyping && !typed) {
+          isTyping = true;
+          content.textContent = '';
+          typeText();
+        }
+      }
+
+      function explodeAtEnvelope(){
+        if(!env) return;
+        const rect = env.getBoundingClientRect();
+        const cx = rect.left + rect.width/2;
+        const cy = rect.top + rect.height/4; 
+        createConfetti(cx, cy, 120);
+      }
+
+      function playVoice() {
+        if (!audio) return;
+        audio.currentTime = 0;
+        audio.load();
+        audio.play().catch((err) => {
+          console.warn('Voice playback blocked or failed:', err);
+        });
+      }
+
+      function toggleEnvelope(){
+        if(!env) return;
+        const isOpen = env.classList.toggle('open');
+        env.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if(isOpen){
+          showText();
+          explodeAtEnvelope();
+          playVoice();
+        } else {
+          clearTimeout(typeTimer);
+          charIndex = 0;
+          isTyping = false;
+          typed = false;
+          content.textContent = 'Tap the envelope to reveal your love note...';
+          if(audio){ audio.pause(); audio.currentTime = 0; }
+        }
+      }
+
+      if(env){
+        env.addEventListener('click', toggleEnvelope);
+        env.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleEnvelope(); } });
+      }
+    })();
+  </script>
+</body>
+</html>

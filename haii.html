@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>My Birthday Girl</title>
+  <style>
+    body {
+      background-color: #FFC0CB;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+.ca {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+}
+
+    .center {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .paragraph {
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+button {
+      background-color: white;
+      border: 2px solid #ff69b4;
+      padding: 15px 25px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #ff69b4;
+      font-weight: bold;
+    }
+
+    .polaroid img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 4px;
+            object-fit: cover;
+    }
+
+    .polaroid-wall {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .polaroid {
+      position: absolute;
+      background: white;
+      padding: 8px;
+      width: 80px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transform: rotate(var(--tilt)) translate(var(--move-x), var(--move-y));
+      animation: drift var(--speed) infinite ease-in-out;
+      animation-delay: var(--delay);
+      left: var(--x);
+      top: var(--y);
+    }
+
+    @keyframes drift {
+      0%, 100% {
+        transform: rotate(var(--tilt)) translate(0, 0);
+      }
+      50% {
+        transform: rotate(var(--tilt)) translate(var(--move-x), var(--move-y));
+      }
+    }
+
+    .envelope-container {
+      position: absolute;
+      top: 75%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      pointer-events: auto;
+    }
+
+    .envelope {
+      width: 320px;
+      height: 200px;
+      background: lavender;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      position: relative;
+      overflow: visible;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 24px;
+    }
+
+    .envelope .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: linear-gradient(180deg, #e9e6ff, #d6cfff);
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.7s cubic-bezier(.2,.8,.2,1);
+      backface-visibility: hidden;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(-180deg) translateY(-10px);
+    }
+
+    .letter {
+      width: calc(100% - 36px);
+      height: 140px;
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transform: translateY(12px);
+      opacity: 0;
+      transition: transform 0.6s ease, opacity 0.45s ease;
+      overflow: hidden;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .envelope.open .letter {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .letter-content {
+      font-size: 14px;
+      line-height: 1.4;
+      color: #333;
+      padding: 6px 8px;
+      overflow: auto;
+      max-height: 120px;
+      text-align: left;
+    }
+
+    .envelope-note-hint { 
+      position: absolute;
+      bottom: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      color: #6b6b6b;
+    }
+  </style>
+</head>
+<body>
+  <div class="polaroid-wall" aria-hidden="true">
+        <div class="polaroid" style="--x: 6%; --y: 12%; --tilt: -9deg; --speed: 34s; --delay: 0s; --move-x: 38px; --move-y: 32px;"><img src="photo_6127380458682126126_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 24%; --y: 72%; --tilt: 7deg; --speed: 36s; --delay: -8s; --move-x: -30px; --move-y: 26px;"><img src="photo_6127380458682126127_y.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 48%; --y: 6%; --tilt: 10deg; --speed: 38s; --delay: -16s; --move-x: 28px; --move-y: 44px;"><img src="photo_6127380458682126128_y.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 70%; --y: 68%; --tilt: -8deg; --speed: 35s; --delay: -22s; --move-x: -44px; --move-y: -28px;"><img src="photo_6127380458682126129_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 84%; --y: 18%; --tilt: 6deg; --speed: 37s; --delay: -12s; --move-x: -28px; --move-y: 38px;"><img src="photo_6127380458682126130_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 4%; --y: 62%; --tilt: 8deg; --speed: 39s; --delay: -19s; --move-x: 40px; --move-y: -26px;"><img src="photo_6127380458682126131_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 38%; --y: 84%; --tilt: -6deg; --speed: 41s; --delay: -25s; --move-x: -30px; --move-y: -32px;"><img src="photo_6127380458682126132_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 78%; --y: 42%; --tilt: 9deg; --speed: 33s; --delay: -4s; --move-x: 32px; --move-y: -40px;"><img src="photo_6127380458682126133_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 16%; --y: 34%; --tilt: -5deg; --speed: 40s; --delay: -17s; --move-x: 28px; --move-y: -34px;"><img src="photo_6127380458682126134_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 58%; --y: 52%; --tilt: 5deg; --speed: 36s; --delay: -10s; --move-x: -36px; --move-y: 32px;"><img src="photo_6127380458682126135_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 92%; --y: 76%; --tilt: -10deg; --speed: 42s; --delay: -23s; --move-x: -42px; --move-y: -36px;"><img src="photo_6127380458682126136_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 34%; --y: 22%; --tilt: 8deg; --speed: 35s; --delay: -14s; --move-x: 34px; --move-y: 36px;"><img src="photo_6127380458682126137_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 12%; --y: 88%; --tilt: -7deg; --speed: 43s; --delay: -29s; --move-x: 40px; --move-y: -30px;"><img src="photo_6127380458682126138_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 44%; --y: 36%; --tilt: 6deg; --speed: 38s; --delay: -20s; --move-x: -30px; --move-y: 36px;"><img src="photo_6127380458682126139_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 66%; --y: 4%; --tilt: -8deg; --speed: 44s; --delay: -31s; --move-x: 38px; --move-y: 32px;"><img src="photo_6127380458682126140_w.jpg" alt=""></div>
+        <div class="polaroid" style="--x: 88%; --y: 54%; --tilt: 7deg; --speed: 37s; --delay: -26s; --move-x: -36px; --move-y: 28px;"><img src="photo_6127380458682126141_w.jpg" alt=""></div>
+    </div>
+
+
+<div class="envelope-container">
+  <div id="envelope" class="envelope" role="button" tabindex="0" aria-expanded="false">
+    <div class="flap"></div>
+    <div class="letter" id="letter">
+      <div class="letter-content" id="letterContent">
+        Second reason bakit love na lovee ko baby nayann is tuwing magkasama tayo lagi ikaw sweet,
+    and palagi mo ako kinikiss babi and I looovee ittt 😚😚, lalo na kapag naka on cam ikaw tapos naka
+    hair clip and pinapakita mo yung lips mongg apaka ganda and yung nose mooo lahat maganda po sayo,
+    and I just want to say thank you for being part of my life and making it so much better😚, everytime 
+    na nang aasar ikaw APAKA CIUTEE AND LAGI AKONG NARARAGERBAIT 100% HAHAHAHAHAHA😝
+      </div>
+    </div>
+    <div class="envelope-note-hint">Click envelope to open</div>
+  </div>
+</div>
+
+
+<div class="ca">
+    <button onclick="OpenNewPage()">number 3 click thiss:p</button>
+</div>
+<script>
+    function OpenNewPage() {
+      window.open("hatdog.html", "_blank");
+    }
+    </script>
+
+  <div class="center">
+    <h1>Happy Birthday! 🎉</h1>
+  </div>
+
+  <div class="paragraph">
+    <p>Hi baby 💕 my bday girll, I made this for you ^,^</p>
+  </div>
+  
+
+  <script>
+    (function(){
+      const env = document.getElementById('envelope');
+      const content = document.getElementById('letterContent');
+      if(content) content.setAttribute('tabindex','0');
+      function toggleEnvelope(){
+        if(!env) return;
+        const isOpen = env.classList.toggle('open');
+        env.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if(isOpen){
+          setTimeout(()=>{ content && content.focus(); }, 500);
+        }
+      }
+      if(env){
+        env.addEventListener('click', toggleEnvelope);
+        env.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleEnvelope(); } });
+      }
+    })();
+  </script>
+
+</body>
+</html>
